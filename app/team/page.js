@@ -1,16 +1,17 @@
 import TeamExperience from '@/components/team/TeamExperience';
+import InternRoster from '@/components/team/InternRoster';
 import CTABand from '@/components/sections/CTABand';
 import { team, publicLinks } from '@/data/team';
 import { siteConfig } from '@/data/site';
 
 export const metadata = {
-  title: 'Leadership Team',
+  title: 'Team',
   description:
-    'Meet the six people who lead Rootline Lab — founders and directors across software engineering, application development, product design, and quality assurance.',
+    'Meet Rootline Lab’s founders, directors, and interns working across software engineering, product design, quality assurance, client outreach, and marketing.',
   alternates: { canonical: '/team' },
   openGraph: {
-    title: `Leadership Team | ${siteConfig.name}`,
-    description: 'The people behind the systems at Rootline Lab, Dhaka.',
+    title: `Team | ${siteConfig.name}`,
+    description: 'Meet the founders, directors, and interns behind Rootline Lab in Dhaka.',
     url: `${siteConfig.url}/team`,
   },
 };
@@ -39,7 +40,7 @@ export default function TeamPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-      <TeamExperience />
+      <TeamExperience internRoster={<InternRoster />} />
       <CTABand
         title="Work with the people behind the systems."
         subtitle="Share what you are building. Our leads review every submission and schedule a discovery call within 24 hours."
