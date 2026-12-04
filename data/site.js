@@ -10,6 +10,18 @@ export const siteConfig = {
   hours: 'Sun – Thu: 10:00 AM – 7:00 PM (GMT+6)',
   founded: '2024',
   url: 'https://rootlinelab.com',
+  socialLinks: [
+    {
+      name: 'Instagram',
+      href: 'https://www.instagram.com/rootlinelab_offical?lqvp=Z2FsdzVqOTZ5aGFk',
+      icon: '/social/instagram.svg',
+    },
+    {
+      name: 'Facebook',
+      href: 'https://www.facebook.com/share/1KXqvdXjf7/',
+      icon: '/social/facebook.svg',
+    },
+  ],
   navLinks: [
     { name: 'Home', href: '/', index: '01' },
     { name: 'Services', href: '/services', index: '02' },
