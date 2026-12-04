@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./team-experience.css";
+@import "./studio.css";
 
 @theme {
   --color-deep-teal: #146375;
