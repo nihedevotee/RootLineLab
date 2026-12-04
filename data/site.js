@@ -16,7 +16,7 @@ export const siteConfig = {
     { name: 'Solutions', href: '/solutions', index: '03' },
     { name: 'Products', href: '/products', index: '04' },
     { name: 'Industries', href: '/industries', index: '05' },
-    { name: 'Case Studies', href: '/case-studies', index: '06' },
+    { name: 'Work', href: '/case-studies', index: '06' },
     { name: 'About', href: '/about', index: '07' },
     { name: 'Team', href: '/team', index: '08' },
     { name: 'Careers', href: '/careers', index: '09' },
@@ -51,7 +51,7 @@ export const siteConfig = {
       { name: 'Solutions', href: '/solutions' },
       { name: 'Products & Platforms', href: '/products' },
       { name: 'Industries', href: '/industries' },
-      { name: 'Case Studies', href: '/case-studies' },
+      { name: 'Work', href: '/case-studies' },
       { name: 'Careers', href: '/careers' },
     ],
     resources: [
@@ -62,3 +62,6 @@ export const siteConfig = {
     ],
   },
 };
+
+export const primaryNavLinks = ['/services', '/case-studies', '/about', '/team', '/careers']
+  .map((href) => siteConfig.navLinks.find((link) => link.href === href));
