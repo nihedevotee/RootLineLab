@@ -10,6 +10,7 @@ const title = 'Digital Marketing Services';
 const description = 'Rootline Lab offers digital marketing in Dhaka, including SEO, paid advertising, social media, branding, and website conversion optimization.';
 const contactHref = `/contact?service=${digitalMarketing.id}`;
 const contactLabel = 'Discuss your marketing goals';
+const artworkPath = '/services/marketing';
 
 export const metadata = {
   title,
@@ -28,6 +29,7 @@ export const metadata = {
 const marketingServices = [
   {
     name: 'Strategy & Branding',
+    artwork: 'strategy-branding.png',
     description: 'Decide who you need to reach, how to stand out, and which channels deserve your budget.',
     deliverables: [
       'Market, competitor, and audience research',
@@ -37,6 +39,7 @@ const marketingServices = [
   },
   {
     name: 'Social Media & Content',
+    artwork: 'social-content.png',
     description: 'Keep your channels active with a consistent publishing schedule and a recognizable voice.',
     deliverables: [
       'Account management for Facebook, Instagram, LinkedIn, and TikTok',
@@ -46,6 +49,7 @@ const marketingServices = [
   },
   {
     name: 'SEO & Website Conversion',
+    artwork: 'seo-conversion.png',
     description: 'Help customers find your site and make it easier for them to inquire, book, or buy.',
     deliverables: [
       'SEO audits, keyword research, and technical, on-page, off-page, and local SEO',
@@ -55,6 +59,7 @@ const marketingServices = [
   },
   {
     name: 'Paid Advertising',
+    artwork: 'paid-advertising.png',
     description: 'Plan campaigns around a clear goal, from reaching new audiences to generating leads and sales.',
     deliverables: [
       'Google Search, Display, Shopping, and YouTube campaigns',
@@ -64,6 +69,7 @@ const marketingServices = [
   },
   {
     name: 'Email & WhatsApp Marketing',
+    artwork: 'email-whatsapp.png',
     description: 'Follow up with interested customers and give existing customers a reason to return.',
     deliverables: [
       'Newsletter and promotional email design and management',
@@ -73,6 +79,7 @@ const marketingServices = [
   },
   {
     name: 'Influencer & Affiliate Marketing',
+    artwork: 'influencer-affiliate.png',
     description: 'Reach new audiences through creators and partners whose followers are a good fit for your business.',
     deliverables: [
       'Creator research, outreach, and campaign coordination',
@@ -98,10 +105,11 @@ export default function DigitalMarketingPage() {
         compact
         visual={
           <Image
-            src="/services/marketing-hero.svg"
+            src={`${artworkPath}/hero.png`}
             alt=""
-            width={720}
-            height={430}
+            width={1380}
+            height={920}
+            sizes="(min-width: 1400px) 640px, (min-width: 900px) 46vw, (min-width: 720px) 672px, calc(100vw - 2rem)"
             loading="eager"
             className="marketing-hero-illustration"
           />
@@ -110,7 +118,7 @@ export default function DigitalMarketingPage() {
         <Button href={contactHref} iconRight={<ArrowUpRight size={16} aria-hidden="true" />}>
           {contactLabel}
         </Button>
-        <a href="#marketing-services" className="studio-text-link">
+        <a href="#marketing-services" className="studio-text-link marketing-explore-link">
           Explore marketing services <ArrowDown size={16} aria-hidden="true" />
         </a>
       </PageIntro>
@@ -121,9 +129,12 @@ export default function DigitalMarketingPage() {
             <h2 id="marketing-services-heading">Marketing services</h2>
           </div>
           <div className="marketing-services__grid">
-            {marketingServices.map(({ name, description, deliverables }) => (
+            {marketingServices.map(({ name, artwork, description, deliverables }) => (
               <article key={name} className="marketing-service">
-                <h3>{name}</h3>
+                <div className="marketing-service__heading">
+                  <Image src={`${artworkPath}/${artwork}`} alt="" width={72} height={72} unoptimized />
+                  <h3>{name}</h3>
+                </div>
                 <p>{description}</p>
                 <ul>
                   {deliverables.map((item) => <li key={item}>{item}</li>)}
