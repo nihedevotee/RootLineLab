@@ -1,4 +1,5 @@
 import Container from '@/components/ui/Container';
+import PageIntro from '@/components/ui/PageIntro';
 import Section from '@/components/ui/Section';
 import SectionHeading from '@/components/ui/SectionHeading';
 import Button from '@/components/ui/Button';
@@ -23,7 +24,7 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-  title: 'Products & Platforms — Rootline Lab',
+  title: 'Products & Platforms',
   description:
     'Explore the foundational platforms we build: Enterprise ERP suites, multi-tenant SaaS foundations, digital commerce, appointment hubs, and modern tech stacks.',
 };
@@ -65,22 +66,11 @@ export default function ProductsPage() {
 
   return (
     <>
-      {/* 1. HERO SECTION */}
-      <section className="bg-gradient-to-b from-[#146375] via-[#125360] to-[#0E3D47] text-[#FBFAF2] pt-36 pb-20 sm:pt-44 sm:pb-28">
-        <Container size="default" className="text-center">
-          <RevealOnScroll>
-            <span className="inline-flex items-center text-xs font-mono uppercase tracking-widest px-4 py-1.5 rounded-full bg-[#0E3D47]/80 text-[#D4EA50] border border-[#3C8D70]/60 mb-6">
-              Platform Blueprints & Architecture
-            </span>
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white max-w-4xl mx-auto leading-[1.08]">
-              Battle-tested platforms built for modern enterprises.
-            </h1>
-            <p className="mt-6 text-lg sm:text-xl text-[#F5EFB3]/90 max-w-2xl mx-auto leading-relaxed font-light">
-              We engineer scalable software platforms and deployment blueprints tailored to your operations. All platforms are modular, fully owned by you, and customized without vendor lock-in.
-            </p>
-          </RevealOnScroll>
-        </Container>
-      </section>
+      <PageIntro
+        label="Platforms"
+        title="What we can build together."
+        description="Explore the platforms we design and develop, from booking and commerce to CRM and ERP."
+      />
 
       {/* 2. LARGE APPLE-STYLE PRODUCT TILES */}
       <Section theme="light" py="lg">

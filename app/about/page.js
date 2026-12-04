@@ -1,4 +1,5 @@
 import Container from '@/components/ui/Container';
+import PageIntro from '@/components/ui/PageIntro';
 import Section from '@/components/ui/Section';
 import SectionHeading from '@/components/ui/SectionHeading';
 import Button from '@/components/ui/Button';
@@ -18,7 +19,7 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-  title: 'About Us — Rootline Lab',
+  title: 'About the studio',
   description:
     'Rootline Lab — Building smart software for modern businesses. Based in Dhaka, Bangladesh, building resilient technology for companies worldwide.',
 };
@@ -60,22 +61,11 @@ const principles = [
 export default function AboutPage() {
   return (
     <>
-      {/* 1. HERO SECTION */}
-      <section className="bg-gradient-to-b from-[#146375] via-[#125360] to-[#0E3D47] text-[#FBFAF2] pt-36 pb-20 sm:pt-44 sm:pb-28">
-        <Container size="default" className="text-center">
-          <RevealOnScroll>
-            <span className="inline-flex items-center text-xs font-mono uppercase tracking-widest px-4 py-1.5 rounded-full bg-[#0E3D47]/80 text-[#D4EA50] border border-[#3C8D70]/60 mb-6">
-              Studio Philosophy
-            </span>
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white max-w-4xl mx-auto leading-[1.08]">
-              Rootline Lab — Building smart software for modern businesses.
-            </h1>
-            <p className="mt-6 text-lg sm:text-xl text-[#F5EFB3]/90 max-w-2xl mx-auto leading-relaxed font-light">
-              We are an engineering studio founded on the conviction that software should simplify business operations, not complicate them.
-            </p>
-          </RevealOnScroll>
-        </Container>
-      </section>
+      <PageIntro
+        label="About us"
+        title="An engineering studio in Dhaka."
+        description="We work with businesses in Bangladesh and beyond to design and build software around the way their teams work."
+      />
 
       {/* 2. STORY SECTION */}
       <Section theme="light" py="lg">

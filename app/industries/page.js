@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Container from '@/components/ui/Container';
+import PageIntro from '@/components/ui/PageIntro';
 import Section from '@/components/ui/Section';
 import SectionHeading from '@/components/ui/SectionHeading';
 import Button from '@/components/ui/Button';
@@ -51,22 +52,11 @@ export default function IndustriesPage() {
 
   return (
     <>
-      {/* 1. HERO SECTION */}
-      <section className="bg-gradient-to-b from-[#146375] via-[#125360] to-[#0E3D47] text-[#FBFAF2] pt-36 pb-20 sm:pt-44 sm:pb-28">
-        <Container size="default" className="text-center">
-          <RevealOnScroll>
-            <span className="inline-flex items-center text-xs font-mono uppercase tracking-widest px-4 py-1.5 rounded-full bg-[#0E3D47]/80 text-[#D4EA50] border border-[#3C8D70]/60 mb-6">
-              Industry Domain Mastery
-            </span>
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white max-w-4xl mx-auto leading-[1.08]">
-              Deep domain context across 10 vital industries.
-            </h1>
-            <p className="mt-6 text-lg sm:text-xl text-[#F5EFB3]/90 max-w-2xl mx-auto leading-relaxed font-light">
-              Software only delivers value when it understands the nuances of your sector. Discover how we tailor architectures to your business environment.
-            </p>
-          </RevealOnScroll>
-        </Container>
-      </section>
+      <PageIntro
+        label="Industries"
+        title="Software for your industry."
+        description="Explore how we approach the workflows, constraints, and opportunities in different sectors."
+      />
 
       {/* 2. INDUSTRIES INTERACTIVE GRID */}
       <Section theme="light" py="lg">
@@ -84,6 +74,7 @@ export default function IndustriesPage() {
               return (
                 <RevealOnScroll
                   key={ind.id}
+                  id={ind.id}
                   delay={idx * 0.05}
                   className="group bg-[#FBFAF2] rounded-3xl p-7 sm:p-8 border border-[#146375]/15 hover:border-[#146375]/40 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
                 >
@@ -91,9 +82,6 @@ export default function IndustriesPage() {
                     <div className="flex items-center justify-between mb-5">
                       <span className="w-12 h-12 rounded-2xl bg-[#EEF3EE] text-[#146375] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#146375] group-hover:text-[#FBFAF2] transition-all duration-300">
                         <Icon className="w-6 h-6" />
-                      </span>
-                      <span className="text-[11px] font-mono text-[#146375] px-2.5 py-0.5 rounded-full bg-[#EEF3EE]">
-                        Sector 0{idx + 1}
                       </span>
                     </div>
 
