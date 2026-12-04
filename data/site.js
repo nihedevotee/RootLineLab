@@ -1,3 +1,9 @@
+export const digitalMarketing = {
+  id: 'digital-marketing',
+  name: 'Digital Marketing',
+  href: '/services/digital-marketing',
+};
+
 export const siteConfig = {
   name: 'Rootline Lab',
   legalName: 'Rootline Lab Software Ltd.',
@@ -56,6 +62,7 @@ export const siteConfig = {
       { name: 'SaaS Engineering', href: '/services#saas-development' },
       { name: 'UI/UX Design', href: '/services#ui-ux-design' },
       { name: 'ERP Solutions', href: '/services#erp-business-management-solutions' },
+      digitalMarketing,
     ],
     company: [
       { name: 'About Us', href: '/about' },

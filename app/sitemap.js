@@ -1,4 +1,4 @@
-import { siteConfig } from '@/data/site';
+import { digitalMarketing, siteConfig } from '@/data/site';
 import { caseStudies } from '@/data/caseStudies';
 import { posts } from '@/data/posts';
 
@@ -8,6 +8,7 @@ export default function sitemap() {
   const staticPages = [
     '',
     '/services',
+    digitalMarketing.href,
     '/solutions',
     '/products',
     '/industries',

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Container from '@/components/ui/Container';
 import PageIntro from '@/components/ui/PageIntro';
 import Section from '@/components/ui/Section';
@@ -8,6 +9,7 @@ import CTABand from '@/components/sections/CTABand';
 import ProcessSteps from '@/components/sections/ProcessSteps';
 import ServicesSubnav from '@/components/sections/ServicesSubnav';
 import { services } from '@/data/services';
+import { digitalMarketing } from '@/data/site';
 import {
   Globe,
   LayoutGrid,
@@ -52,7 +54,11 @@ export default function ServicesPage() {
         label="Services"
         title="Software design and engineering."
         description="From the first prototype to ongoing support, find the right expertise for each stage of your project."
-      />
+      >
+        <Link href={digitalMarketing.href} className="studio-text-link">
+          Explore digital marketing <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+      </PageIntro>
 
       {/* 2. STICKY SUB-NAV */}
       <ServicesSubnav />

@@ -11,7 +11,7 @@ import ProcessSteps from '@/components/sections/ProcessSteps';
 import CTABand from '@/components/sections/CTABand';
 import FeaturedProject from '@/components/sections/FeaturedProject';
 import PortfolioCard from '@/components/sections/PortfolioCard';
-import { siteConfig } from '@/data/site';
+import { digitalMarketing, siteConfig } from '@/data/site';
 import { portfolioProjects } from '@/data/portfolioProjects';
 import { industries } from '@/data/industries';
 import { ArrowRight, ChevronRight, Sparkles, Box, Cpu } from 'lucide-react';
@@ -113,7 +113,15 @@ export default function HomePage() {
           <SectionHeading
             kicker="What We Build"
             title="Comprehensive digital engineering across 11 disciplines."
-            subhead="From high-speed web apps and enterprise ERP systems to mobile applications and custom UI/UX design systems."
+            subhead={
+              <>
+                From high-speed web apps and enterprise ERP systems to mobile applications and custom UI/UX design systems.
+                <br />
+                <Link href={digitalMarketing.href} className="studio-text-link mt-2">
+                  Explore digital marketing <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </>
+            }
           />
           <ServicesBento />
         </Container>

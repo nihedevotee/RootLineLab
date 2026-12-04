@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" fill="none">
+  <defs>
+    <linearGradient id="surface" x1="38" y1="402" x2="653" y2="24" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0C2626"/>
+      <stop offset=".61" stop-color="#123D38"/>
+      <stop offset="1" stop-color="#174941"/>
+    </linearGradient>
+    <radialGradient id="light" cx="0" cy="0" r="1" gradientTransform="translate(560 132) rotate(157) scale(300 218)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#70AD72" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#70AD72" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="traces" x1="46" y1="309" x2="681" y2="103" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#669985" stop-opacity=".38"/>
+      <stop offset=".52" stop-color="#91BF92" stop-opacity=".84"/>
+      <stop offset="1" stop-color="#B7D6A5" stop-opacity=".48"/>
+    </linearGradient>
+    <linearGradient id="route" x1="63" y1="342" x2="630" y2="66" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#77B185"/>
+      <stop offset=".55" stop-color="#C7E27A"/>
+      <stop offset="1" stop-color="#E7F29E"/>
+    </linearGradient>
+    <pattern id="grid" x="23" y="19" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".85" fill="#C3DEC7" fill-opacity=".2"/>
+    </pattern>
+    <clipPath id="frame"><rect width="720" height="430" rx="22"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="720" height="430" fill="url(#surface)"/>
+    <rect width="720" height="430" fill="url(#light)"/>
+    <rect x="21" y="17" width="678" height="396" fill="url(#grid)"/>
+    <rect x="23.5" y="19.5" width="673" height="391" rx="9" stroke="#C1DCC8" stroke-opacity=".2"/>
+
+    <g stroke="#C1DCC8" stroke-opacity=".22">
+      <path d="M48 44h25m-25 0v25m624-25h-25m25 0v25M48 386h25m-25 0v-25m624 25h-25m25 0v-25"/>
+      <path d="M48 215h624M360 44v342" stroke-dasharray="2 6"/>
+      <path d="M70 371h68m-68 7h39m501-327h40m-24 7h24"/>
+    </g>
+
+    <g transform="rotate(-25 469 197)" stroke="#B3D6B5">
+      <ellipse cx="469" cy="197" rx="192" ry="93" stroke-opacity=".16"/>
+      <ellipse cx="469" cy="197" rx="160" ry="75" stroke-opacity=".23" stroke-dasharray="1.5 6"/>
+      <ellipse cx="469" cy="197" rx="126" ry="60" stroke-opacity=".23"/>
+      <ellipse cx="469" cy="197" rx="91" ry="43" stroke-opacity=".29"/>
+    </g>
+
+    <g stroke="url(#traces)" stroke-linecap="round">
+      <path d="M71 113h36c81 0 106 106 193 106h34c96 0 115-137 219-137h43"/>
+      <path d="M94 144h37c69 0 93 86 174 86h39c94 0 109-117 211-117h84"/>
+      <path d="M71 173h68c63 0 89 66 167 66h45c85 0 109-98 211-98h109"/>
+      <path d="M119 201h35c63 0 84 46 155 46h42c91 0 113-75 212-75h73"/>
+      <path d="M68 230h95c48 0 91 25 149 25h43c90 0 123-57 217-57h94"/>
+      <path d="M92 265h78c54 0 85-2 145-2h45c92 0 136-35 226-35h52"/>
+      <path d="M66 293h112c58 0 84-23 144-23h40c108 0 129-13 228-13h74"/>
+      <path d="M88 316h86c70 0 97-39 150-39h40c108 0 142 6 229 6h43"/>
+      <path d="M106 355h73c74 0 103-62 156-62h38c99 0 145 31 221 31h37"/>
+    </g>
+
+    <path d="M69 341h103c72 0 85-75 153-75h40c96 0 117-181 224-181h44" stroke="#B4E183" stroke-opacity=".15" stroke-width="8"/>
+    <path d="M69 341h103c72 0 85-75 153-75h40c96 0 117-181 224-181h44" stroke="url(#route)" stroke-width="2" stroke-linecap="round"/>
+
+    <g stroke="#C0DCC0" fill="#184039">
+      <circle cx="71" cy="113" r="3"/><circle cx="71" cy="173" r="3"/>
+      <circle cx="68" cy="230" r="3"/><circle cx="66" cy="293" r="3"/>
+      <circle cx="671" cy="141" r="3"/><circle cx="638" cy="228" r="3"/>
+      <circle cx="664" cy="257" r="3"/><circle cx="631" cy="324" r="3"/>
+    </g>
+    <g stroke="#E1EF9C">
+      <circle cx="172" cy="341" r="14" stroke-opacity=".32"/>
+      <circle cx="172" cy="341" r="4" fill="#D4EA50"/>
+      <circle cx="365" cy="266" r="15" stroke-opacity=".3"/>
+      <circle cx="365" cy="266" r="5" fill="#D4EA50"/>
+      <circle cx="633" cy="85" r="23" stroke-opacity=".16"/>
+      <circle cx="633" cy="85" r="14" stroke-opacity=".56"/>
+      <circle cx="633" cy="85" r="5" fill="#E6F09A"/>
+    </g>
+  </g>
+
+  <rect x=".5" y=".5" width="719" height="429" rx="21.5" stroke="#6DA088" stroke-opacity=".55"/>
+</svg>
