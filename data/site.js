@@ -1,3 +1,9 @@
+export const digitalMarketing = {
+  id: 'digital-marketing',
+  name: 'Digital Marketing',
+  href: '/services/digital-marketing',
+};
+
 export const siteConfig = {
   name: 'Rootline Lab',
   legalName: 'Rootline Lab Software Ltd.',
@@ -10,13 +16,25 @@ export const siteConfig = {
   hours: 'Sun – Thu: 10:00 AM – 7:00 PM (GMT+6)',
   founded: '2024',
   url: 'https://rootlinelab.com',
+  socialLinks: [
+    {
+      name: 'Instagram',
+      href: 'https://www.instagram.com/rootlinelab_offical?lqvp=Z2FsdzVqOTZ5aGFk',
+      icon: '/social/instagram.svg',
+    },
+    {
+      name: 'Facebook',
+      href: 'https://www.facebook.com/share/1KXqvdXjf7/',
+      icon: '/social/facebook.svg',
+    },
+  ],
   navLinks: [
     { name: 'Home', href: '/', index: '01' },
     { name: 'Services', href: '/services', index: '02' },
     { name: 'Solutions', href: '/solutions', index: '03' },
     { name: 'Products', href: '/products', index: '04' },
     { name: 'Industries', href: '/industries', index: '05' },
-    { name: 'Case Studies', href: '/case-studies', index: '06' },
+    { name: 'Work', href: '/case-studies', index: '06' },
     { name: 'About', href: '/about', index: '07' },
     { name: 'Team', href: '/team', index: '08' },
     { name: 'Careers', href: '/careers', index: '09' },
@@ -44,6 +62,7 @@ export const siteConfig = {
       { name: 'SaaS Engineering', href: '/services#saas-development' },
       { name: 'UI/UX Design', href: '/services#ui-ux-design' },
       { name: 'ERP Solutions', href: '/services#erp-business-management-solutions' },
+      digitalMarketing,
     ],
     company: [
       { name: 'About Us', href: '/about' },
@@ -51,8 +70,9 @@ export const siteConfig = {
       { name: 'Solutions', href: '/solutions' },
       { name: 'Products & Platforms', href: '/products' },
       { name: 'Industries', href: '/industries' },
-      { name: 'Case Studies', href: '/case-studies' },
+      { name: 'Work', href: '/case-studies' },
       { name: 'Careers', href: '/careers' },
+      { name: 'Internships', href: '/careers#internships' },
     ],
     resources: [
       { name: 'Engineering Blog', href: '/blog' },
@@ -62,3 +82,6 @@ export const siteConfig = {
     ],
   },
 };
+
+export const primaryNavLinks = ['/services', '/case-studies', '/about', '/team', '/careers']
+  .map((href) => siteConfig.navLinks.find((link) => link.href === href));

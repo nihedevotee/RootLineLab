@@ -1,39 +1,41 @@
+import { Suspense } from 'react';
 import Container from '@/components/ui/Container';
+import PageIntro from '@/components/ui/PageIntro';
 import ContactForm from '@/components/sections/ContactForm';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
-import { siteConfig } from '@/data/site';
-import { Mail, MapPin, Clock, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import SocialLinks from '@/components/ui/SocialLinks';
+import { digitalMarketing, siteConfig } from '@/data/site';
+import { Mail, MapPin, Clock, CheckCircle2 } from 'lucide-react';
 
 export const metadata = {
-  title: 'Contact Us — Start Your Project | Rootline Lab',
+  title: 'Start a project',
+  alternates: { canonical: '/contact' },
   description:
-    'Let’s build something that grows with you. Contact Rootline Lab in Dhaka, Bangladesh for custom software, web applications, and digital engineering.',
+    'Contact Rootline Lab in Dhaka, Bangladesh to discuss custom software, web design and development, or digital marketing.',
 };
 
-export default function ContactPage() {
-  return (
-    <div className="pt-32 sm:pt-40 pb-24 bg-gradient-to-b from-[#FBFAF2] via-[#EEF3EE]/40 to-[#FBFAF2]">
-      <Container size="default">
-        {/* Header Section */}
-        <div className="max-w-3xl mb-12 sm:mb-16">
-          <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest px-3.5 py-1.5 rounded-full bg-[#146375]/10 text-[#146375] font-semibold mb-4">
-            Direct Engineering Inquiries
-          </span>
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-[#0B2A33] leading-[1.08]">
-            Let’s build something that grows with you.
-          </h1>
-          <p className="mt-6 text-lg sm:text-xl text-[#0B2A33]/80 leading-relaxed font-light">
-            Share your concept, system specifications, or technical bottlenecks. We review every submission and schedule an initial discovery call within 24 hours.
-          </p>
-        </div>
+async function ProjectInquiry({ searchParams }) {
+  const { service } = await searchParams;
+  const initialService = service === digitalMarketing.id ? digitalMarketing.name : '';
+  return <ContactForm key={initialService} initialService={initialService} />;
+}
 
+export default function ContactPage({ searchParams }) {
+  return (
+    <div className="bg-[#FBFAF2] pb-20">
+      <PageIntro
+        label="Contact"
+        title="Tell us about your project."
+        description="Tell us what you want to build or where you need help with software, design, or digital marketing."
+      />
+      <Container size="wide" className="pt-8 sm:pt-12">
         {/* Two-Column Grid: Form Left, Info Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Form */}
           <div className="lg:col-span-7">
-            <RevealOnScroll>
-              <ContactForm />
-            </RevealOnScroll>
+            <Suspense fallback={<p role="status" className="p-6">Loading the inquiry form…</p>}>
+              <ProjectInquiry searchParams={searchParams} />
+            </Suspense>
           </div>
 
           {/* Right Column: Contact Details & Promises */}
@@ -88,7 +90,7 @@ export default function ContactPage() {
               <div className="pt-4 border-t border-white/10">
                 <div className="flex items-center gap-2 text-xs text-[#99CB5B] font-mono">
                   <span className="w-2 h-2 rounded-full bg-[#99CB5B] animate-pulse" />
-                  <span>24-Hour Technical Review Turnaround</span>
+                  <span>We reply within 24 hours</span>
                 </div>
               </div>
             </RevealOnScroll>
@@ -108,7 +110,7 @@ export default function ContactPage() {
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#3C8D70] shrink-0 mt-0.5" />
-                  <span><strong>Technical Scoping:</strong> An engineer (not a high-pressure sales rep) assesses feasibility and software architecture.</span>
+                  <span><strong>Project scoping.</strong> A specialist reviews your goals and identifies what the work would involve.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#3C8D70] shrink-0 mt-0.5" />
@@ -116,6 +118,11 @@ export default function ContactPage() {
                 </li>
               </ul>
             </RevealOnScroll>
+
+            <section className="contact-social" aria-labelledby="contact-social-heading">
+              <h2 id="contact-social-heading">Follow Rootline Lab</h2>
+              <SocialLinks showLabels />
+            </section>
           </div>
         </div>
       </Container>

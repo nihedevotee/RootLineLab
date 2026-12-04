@@ -2,7 +2,6 @@ import { Inter } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
-import Preloader from '@/components/layout/Preloader';
 import SkipLink from '@/components/layout/SkipLink';
 import SmoothScroll from '@/components/layout/SmoothScroll';
 import { siteConfig } from '@/data/site';
@@ -58,7 +57,6 @@ export const metadata = {
       { url: '/favicon.png', type: 'image/png', sizes: '32x32' },
       { url: '/favicon-48x48.png', type: 'image/png', sizes: '48x48' },
       { url: '/icon-192.png', type: 'image/png', sizes: '192x192' },
-      { url: '/icon-512.png', type: 'image/png', sizes: '512x512' },
     ],
     apple: [
       { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
@@ -81,17 +79,11 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
-      <head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-      </head>
       <body className="min-h-full flex flex-col bg-[#FBFAF2] text-[#146375] selection:bg-[#D4EA50] selection:text-[#146375]">
         <SkipLink />
         <SmoothScroll />
-        <Preloader />
         <Navbar />
-        <main id="main-content" className="flex-1 focus:outline-none">
+        <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
           {children}
         </main>
         <Footer />

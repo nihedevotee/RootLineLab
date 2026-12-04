@@ -6,9 +6,6 @@ import Lenis from 'lenis';
 
 let lenis = null;
 
-/** The active smooth-scroll instance (null on touch devices, reduced motion, or before mount). */
-export const getLenis = () => lenis;
-
 /**
  * Inertial wheel scrolling: each wheel notch sets a target and the page eases toward it with
  * frame-rate independent exponential damping, so a mouse wheel glides instead of stepping.
@@ -28,7 +25,6 @@ export default function SmoothScroll() {
         autoRaf: true,
         lerp: 0.11,
         wheelMultiplier: 1,
-        anchors: true,
         allowNestedScroll: true,
         stopInertiaOnNavigate: true,
       });

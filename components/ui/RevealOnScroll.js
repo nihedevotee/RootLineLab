@@ -11,16 +11,15 @@ export default function RevealOnScroll({
   className = '',
   amount = 0.15,
   as = 'div',
+  id,
 }) {
   const shouldReduceMotion = useReducedMotion();
 
   const variants = {
     hidden: {
-      opacity: 0,
-      y: shouldReduceMotion ? 0 : y,
+      y: shouldReduceMotion ? 0 : Math.min(y, 12),
     },
     visible: {
-      opacity: 1,
       y: 0,
       transition: {
         duration: shouldReduceMotion ? 0.01 : duration,
@@ -34,6 +33,7 @@ export default function RevealOnScroll({
 
   return (
     <Component
+      id={id}
       variants={variants}
       initial="hidden"
       whileInView="visible"

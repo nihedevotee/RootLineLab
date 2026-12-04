@@ -3,17 +3,18 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { services } from '@/data/services';
+import { digitalMarketing } from '@/data/site';
 import Button from '@/components/ui/Button';
 import { CheckCircle2, AlertCircle, Loader2, Send } from 'lucide-react';
 
-export default function ContactForm() {
+export default function ContactForm({ initialService = '' }) {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
     company: '',
-    service: services[0].title,
-    budget: '$5,000 – $15,000',
+    service: initialService,
+    budget: '',
     message: '',
     honeypot: '',
   });
@@ -77,7 +78,7 @@ export default function ContactForm() {
               Inquiry Received!
             </h3>
             <p className="text-sm sm:text-base text-[#0B2A33]/80 max-w-md mx-auto leading-relaxed">
-              Thank you for reaching out to Rootline Lab. An engineering lead will review your requirements and reach out within 24 hours.
+              Thank you for reaching out to Rootline Lab. A member of our team will review your inquiry and reply within 24 hours.
             </p>
             <Button
               variant="secondary"
@@ -89,8 +90,8 @@ export default function ContactForm() {
                   email: '',
                   phone: '',
                   company: '',
-                  service: services[0].title,
-                  budget: '$5,000 – $15,000',
+                  service: initialService,
+                  budget: '',
                   message: '',
                   honeypot: '',
                 });
@@ -133,7 +134,7 @@ export default function ContactForm() {
                   placeholder="e.g. Sarah Jenkins"
                   value={formData.name}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-2xl bg-white border border-[#146375]/20 text-[#0B2A33] placeholder-[#0B2A33]/40 text-sm focus:outline-none focus:border-[#146375] focus:ring-2 focus:ring-[#146375]/20 transition-all duration-200"
+                  className="w-full px-4 py-3 rounded-2xl bg-white border border-[#146375]/20 text-[#0B2A33] placeholder-[#586962] text-sm focus:outline-none focus:border-[#146375] focus:ring-2 focus:ring-[#146375]/20 transition-all duration-200"
                 />
               </div>
 
@@ -152,7 +153,7 @@ export default function ContactForm() {
                   placeholder="sarah@company.com"
                   value={formData.email}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-2xl bg-white border border-[#146375]/20 text-[#0B2A33] placeholder-[#0B2A33]/40 text-sm focus:outline-none focus:border-[#146375] focus:ring-2 focus:ring-[#146375]/20 transition-all duration-200"
+                  className="w-full px-4 py-3 rounded-2xl bg-white border border-[#146375]/20 text-[#0B2A33] placeholder-[#586962] text-sm focus:outline-none focus:border-[#146375] focus:ring-2 focus:ring-[#146375]/20 transition-all duration-200"
                 />
               </div>
             </div>
@@ -173,7 +174,7 @@ export default function ContactForm() {
                   placeholder="+880 1..."
                   value={formData.phone}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-2xl bg-white border border-[#146375]/20 text-[#0B2A33] placeholder-[#0B2A33]/40 text-sm focus:outline-none focus:border-[#146375] focus:ring-2 focus:ring-[#146375]/20 transition-all duration-200"
+                  className="w-full px-4 py-3 rounded-2xl bg-white border border-[#146375]/20 text-[#0B2A33] placeholder-[#586962] text-sm focus:outline-none focus:border-[#146375] focus:ring-2 focus:ring-[#146375]/20 transition-all duration-200"
                 />
               </div>
 
@@ -191,7 +192,7 @@ export default function ContactForm() {
                   placeholder="Acme Corp"
                   value={formData.company}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-2xl bg-white border border-[#146375]/20 text-[#0B2A33] placeholder-[#0B2A33]/40 text-sm focus:outline-none focus:border-[#146375] focus:ring-2 focus:ring-[#146375]/20 transition-all duration-200"
+                  className="w-full px-4 py-3 rounded-2xl bg-white border border-[#146375]/20 text-[#0B2A33] placeholder-[#586962] text-sm focus:outline-none focus:border-[#146375] focus:ring-2 focus:ring-[#146375]/20 transition-all duration-200"
                 />
               </div>
             </div>
@@ -212,11 +213,13 @@ export default function ContactForm() {
                   onChange={handleChange}
                   className="w-full px-4 py-3 rounded-2xl bg-white border border-[#146375]/20 text-[#0B2A33] text-sm focus:outline-none focus:border-[#146375] focus:ring-2 focus:ring-[#146375]/20 transition-all duration-200"
                 >
+                  <option value="">Not sure yet</option>
                   {services.map((svc) => (
                     <option key={svc.id} value={svc.title}>
                       {svc.title}
                     </option>
                   ))}
+                  <option value={digitalMarketing.name}>{digitalMarketing.name}</option>
                 </select>
               </div>
 
@@ -234,10 +237,11 @@ export default function ContactForm() {
                   onChange={handleChange}
                   className="w-full px-4 py-3 rounded-2xl bg-white border border-[#146375]/20 text-[#0B2A33] text-sm focus:outline-none focus:border-[#146375] focus:ring-2 focus:ring-[#146375]/20 transition-all duration-200"
                 >
-                  <option value="Under $5,000">Under $5,000 (Discovery / MVP Audit)</option>
-                  <option value="$5,000 – $15,000">$5,000 – $15,000 (Standard Web App / Store)</option>
-                  <option value="$15,000 – $35,000">$15,000 – $35,000 (Comprehensive Platform)</option>
-                  <option value="$35,000+">$35,000+ (Enterprise Multi-Branch ERP)</option>
+                  <option value="">Not sure yet</option>
+                  <option value="Under $5,000">Under $5,000</option>
+                  <option value="$5,000 – $15,000">$5,000 – $15,000</option>
+                  <option value="$15,000 – $35,000">$15,000 – $35,000</option>
+                  <option value="$35,000+">$35,000+</option>
                 </select>
               </div>
             </div>
@@ -258,7 +262,7 @@ export default function ContactForm() {
                 placeholder="Tell us about what you want to build, current challenges, timeline expectations, or desired technology stack..."
                 value={formData.message}
                 onChange={handleChange}
-                className="w-full px-4 py-3 rounded-2xl bg-white border border-[#146375]/20 text-[#0B2A33] placeholder-[#0B2A33]/40 text-sm focus:outline-none focus:border-[#146375] focus:ring-2 focus:ring-[#146375]/20 transition-all duration-200 resize-none"
+                className="w-full px-4 py-3 rounded-2xl bg-white border border-[#146375]/20 text-[#0B2A33] placeholder-[#586962] text-sm focus:outline-none focus:border-[#146375] focus:ring-2 focus:ring-[#146375]/20 transition-all duration-200 resize-none"
               />
             </div>
 

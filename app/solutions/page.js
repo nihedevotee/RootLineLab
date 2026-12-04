@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Container from '@/components/ui/Container';
+import PageIntro from '@/components/ui/PageIntro';
 import Section from '@/components/ui/Section';
 import SectionHeading from '@/components/ui/SectionHeading';
 import Button from '@/components/ui/Button';
@@ -27,22 +28,11 @@ export default function SolutionsPage() {
 
   return (
     <>
-      {/* 1. HERO SECTION */}
-      <section className="bg-gradient-to-b from-[#146375] via-[#125360] to-[#0E3D47] text-[#FBFAF2] pt-36 pb-20 sm:pt-44 sm:pb-28">
-        <Container size="default" className="text-center">
-          <RevealOnScroll>
-            <span className="inline-flex items-center text-xs font-mono uppercase tracking-widest px-4 py-1.5 rounded-full bg-[#0E3D47]/80 text-[#D4EA50] border border-[#3C8D70]/60 mb-6">
-              Problem-First Engineering
-            </span>
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white max-w-4xl mx-auto leading-[1.08]">
-              Targeted solutions for your exact operational roadblocks.
-            </h1>
-            <p className="mt-6 text-lg sm:text-xl text-[#F5EFB3]/90 max-w-2xl mx-auto leading-relaxed font-light">
-              You know the operational challenge your business is facing. Here is how we translate that problem into robust, scalable software.
-            </p>
-          </RevealOnScroll>
-        </Container>
-      </section>
+      <PageIntro
+        label="Solutions"
+        title="Make complex work easier."
+        description="Find a starting point for modernizing legacy systems, selling online, or connecting the tools your teams already use."
+      />
 
       {/* 2. SOLUTIONS EXPANDABLE CARDS */}
       <Section theme="light" py="lg">

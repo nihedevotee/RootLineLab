@@ -2,11 +2,13 @@
 
 import { useState } from 'react';
 import Container from '@/components/ui/Container';
+import PageIntro from '@/components/ui/PageIntro';
 import Section from '@/components/ui/Section';
 import SectionHeading from '@/components/ui/SectionHeading';
 import Button from '@/components/ui/Button';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import CTABand from '@/components/sections/CTABand';
+import Internships from '@/components/sections/Internships';
 import { openPositions, perksAndBenefits, hiringSteps } from '@/data/jobs';
 import { siteConfig } from '@/data/site';
 import {
@@ -43,22 +45,16 @@ export default function CareersPage() {
 
   return (
     <>
-      {/* 1. HERO SECTION */}
-      <section className="bg-gradient-to-b from-[#146375] via-[#125360] to-[#0E3D47] text-[#FBFAF2] pt-36 pb-20 sm:pt-44 sm:pb-28">
-        <Container size="default" className="text-center">
-          <RevealOnScroll>
-            <span className="inline-flex items-center text-xs font-mono uppercase tracking-widest px-4 py-1.5 rounded-full bg-[#0E3D47]/80 text-[#D4EA50] border border-[#3C8D70]/60 mb-6">
-              Engineering Careers
-            </span>
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white max-w-4xl mx-auto leading-[1.08]">
-              Build meaningful software with engineers who care.
-            </h1>
-            <p className="mt-6 text-lg sm:text-xl text-[#F5EFB3]/90 max-w-2xl mx-auto leading-relaxed font-light">
-              We are a team of product craftspeople in Dhaka solving real technical and operational challenges. No bureaucracy. No politics. Just great software.
-            </p>
-          </RevealOnScroll>
-        </Container>
-      </section>
+      <PageIntro
+        label="Careers"
+        title="Build with Rootline Lab."
+        description="Work alongside designers, engineers, and QA specialists solving real problems for businesses."
+      >
+        <a className="studio-text-link" href="#open-positions">View open roles</a>
+        <a className="studio-text-link" href="#internships">Explore internships</a>
+      </PageIntro>
+
+      <Internships />
 
       {/* 2. CULTURE & PERKS */}
       <Section theme="light" py="lg">
@@ -130,7 +126,7 @@ export default function CareersPage() {
       </Section>
 
       {/* 4. OPEN POSITIONS (Expandable from /data/jobs.js) */}
-      <Section theme="light" py="lg">
+      <Section id="open-positions" theme="light" py="lg">
         <Container size="default">
           <SectionHeading
             kicker="Join The Team"
@@ -269,10 +265,10 @@ export default function CareersPage() {
             </p>
             <a
               href={`mailto:${siteConfig.email}?subject=${encodeURIComponent('Open Application / CV Submission — Rootline Lab')}`}
-              className="inline-flex items-center gap-2 text-sm font-semibold px-6 py-3 rounded-full bg-[#146375] text-[#FBFAF2] hover:bg-[#3C8D70] transition-colors"
+              className="inline-flex max-w-full items-center justify-center gap-2 rounded-full bg-[#146375] px-6 py-3 text-sm font-semibold text-[#FBFAF2] transition-colors hover:bg-[#3C8D70]"
             >
-              <Mail className="w-4 h-4 text-[#D4EA50]" />
-              <span>Send Us Your CV ({siteConfig.email})</span>
+              <Mail aria-hidden="true" className="w-4 h-4 shrink-0 text-[#D4EA50]" />
+              <span>Send your CV</span>
             </a>
           </div>
         </Container>

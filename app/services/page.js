@@ -1,4 +1,6 @@
+import Link from 'next/link';
 import Container from '@/components/ui/Container';
+import PageIntro from '@/components/ui/PageIntro';
 import Section from '@/components/ui/Section';
 import SectionHeading from '@/components/ui/SectionHeading';
 import Button from '@/components/ui/Button';
@@ -7,6 +9,7 @@ import CTABand from '@/components/sections/CTABand';
 import ProcessSteps from '@/components/sections/ProcessSteps';
 import ServicesSubnav from '@/components/sections/ServicesSubnav';
 import { services } from '@/data/services';
+import { digitalMarketing } from '@/data/site';
 import {
   Globe,
   LayoutGrid,
@@ -25,7 +28,7 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-  title: 'Engineering & Design Services — Rootline Lab',
+  title: 'Engineering & Design Services',
   description:
     'Comprehensive software development services: Web apps, mobile apps, custom software, ERPs, SaaS platforms, UI/UX design, and enterprise WordPress.',
 };
@@ -47,22 +50,15 @@ const iconMap = {
 export default function ServicesPage() {
   return (
     <>
-      {/* 1. HERO SECTION */}
-      <section className="bg-gradient-to-b from-[#146375] via-[#125360] to-[#0E3D47] text-[#FBFAF2] pt-36 pb-20 sm:pt-44 sm:pb-28">
-        <Container size="default" className="text-center">
-          <RevealOnScroll>
-            <span className="inline-flex items-center text-xs font-mono uppercase tracking-widest px-4 py-1.5 rounded-full bg-[#0E3D47]/80 text-[#D4EA50] border border-[#3C8D70]/60 mb-6">
-              Full-Spectrum Engineering
-            </span>
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white max-w-4xl mx-auto leading-[1.08]">
-              Software engineered to match your operational ambition.
-            </h1>
-            <p className="mt-6 text-lg sm:text-xl text-[#F5EFB3]/90 max-w-2xl mx-auto leading-relaxed font-light">
-              We build custom software, web applications, and resilient digital architectures across 11 focused domains. No generic off-the-shelf templates.
-            </p>
-          </RevealOnScroll>
-        </Container>
-      </section>
+      <PageIntro
+        label="Services"
+        title="Software design and engineering."
+        description="From the first prototype to ongoing support, find the right expertise for each stage of your project."
+      >
+        <Link href={digitalMarketing.href} className="studio-text-link">
+          Explore digital marketing <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+      </PageIntro>
 
       {/* 2. STICKY SUB-NAV */}
       <ServicesSubnav />
@@ -80,7 +76,9 @@ export default function ServicesPage() {
               id={service.id}
               theme={bgTheme}
               py="lg"
-              className="scroll-mt-24"
+              className="service-detail"
+              tabIndex={-1}
+              aria-labelledby={`${service.id}-heading`}
             >
               <Container>
                 <div
@@ -100,7 +98,7 @@ export default function ServicesPage() {
                         <span>Service 0{index + 1} • {service.badge}</span>
                       </div>
 
-                      <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#0B2A33] tracking-tight leading-[1.1]">
+                      <h2 id={`${service.id}-heading`} className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#0B2A33] tracking-tight leading-[1.1]">
                         {service.title}
                       </h2>
 

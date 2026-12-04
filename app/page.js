@@ -9,18 +9,23 @@ import HeroCluster from '@/components/sections/HeroCluster';
 import ServicesBento from '@/components/sections/ServicesBento';
 import ProcessSteps from '@/components/sections/ProcessSteps';
 import CTABand from '@/components/sections/CTABand';
-import { siteConfig } from '@/data/site';
-import { caseStudies } from '@/data/caseStudies';
+import FeaturedProject from '@/components/sections/FeaturedProject';
+import PortfolioCard from '@/components/sections/PortfolioCard';
+import { digitalMarketing, siteConfig } from '@/data/site';
+import { portfolioProjects } from '@/data/portfolioProjects';
 import { industries } from '@/data/industries';
-import { ArrowRight, ChevronRight, Sparkles, Layers, Box, Cpu } from 'lucide-react';
+import { ArrowRight, ChevronRight, Sparkles, Box, Cpu } from 'lucide-react';
 
 export const metadata = {
-  title: 'Rootline Lab — Smart Software for Modern Businesses',
+  title: { absolute: 'Rootline Lab — Smart Software for Modern Businesses' },
+  alternates: { canonical: '/' },
   description:
     'At Rootline Lab, we turn ideas into powerful websites, applications, and custom software designed to help businesses grow. Based in Dhaka, Bangladesh.',
 };
 
 export default function HomePage() {
+  const featured = portfolioProjects[0];
+  const selectedProjects = portfolioProjects.filter(({ slug }) => ['kuasha', 'aerio', 'arrow'].includes(slug));
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -43,12 +48,10 @@ export default function HomePage() {
       {/* JSON-LD Organization Schema */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
-      {/* 1. HERO SECTION (Dark gradient, full viewport) */}
-      {/* 1. HERO SECTION (Rich Deep Teal gradient, full viewport) */}
-      <section className="relative min-h-screen bg-gradient-to-b from-[#146375] via-[#125360] to-[#0E3D47] text-[#FBFAF2] pt-32 sm:pt-40 pb-20 sm:pb-32 flex flex-col justify-between overflow-hidden">
+      <section aria-labelledby="homepage-heading" className="dark-section relative min-h-screen bg-gradient-to-b from-[#146375] via-[#125360] to-[#0E3D47] text-[#FBFAF2] pt-32 sm:pt-40 pb-20 sm:pb-32 flex flex-col justify-between overflow-hidden">
         {/* Soft Ambient Blobs in Canopy Green, Leaf, and Lime */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-gradient-to-br from-[#3C8D70]/40 via-[#99CB5B]/25 to-[#D4EA50]/20 rounded-full blur-[140px] pointer-events-none" />
 
@@ -61,7 +64,7 @@ export default function HomePage() {
             </div>
 
             {/* Apple-style massive headline */}
-            <h1 className="text-focus-in text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-white leading-[1.05] max-w-5xl mx-auto">
+            <h1 id="homepage-heading" className="text-4xl sm:text-6xl md:text-7xl xl:text-8xl font-bold tracking-tight text-white leading-[1.05] max-w-5xl mx-auto">
               Your business is{' '}
               <span className="text-[#D4EA50] underline decoration-[#99CB5B] decoration-4 underline-offset-8">
                 unique
@@ -89,7 +92,7 @@ export default function HomePage() {
                 variant="dark-secondary"
                 size="lg"
               >
-                Explore services ›
+                Explore services
               </Button>
             </div>
           </RevealOnScroll>
@@ -110,7 +113,15 @@ export default function HomePage() {
           <SectionHeading
             kicker="What We Build"
             title="Comprehensive digital engineering across 11 disciplines."
-            subhead="From high-speed web apps and enterprise ERP systems to mobile applications and custom UI/UX design systems."
+            subhead={
+              <>
+                From high-speed web apps and enterprise ERP systems to mobile applications and custom UI/UX design systems.
+                <br />
+                <Link href={digitalMarketing.href} className="studio-text-link mt-2">
+                  Explore digital marketing <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </>
+            }
           />
           <ServicesBento />
         </Container>
@@ -249,76 +260,24 @@ export default function HomePage() {
         </Container>
       </Section>
 
-      {/* 8. CASE STUDY TEASER (3 cards from data) */}
-      <Section theme="light" py="lg">
-        <Container>
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
-            <div>
-              <span className="text-xs font-mono uppercase tracking-widest text-[#146375] font-semibold mb-2 block">
-                Proof of Engineering Craft
-              </span>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#0B2A33] tracking-tight">
-                Sample Client Case Studies
-              </h2>
+      {featured && (
+        <section id="selected-work" className="work-section work-section--home" aria-labelledby="selected-work-heading">
+          <Container>
+            <div className="studio-section-heading">
+              <h2 id="selected-work-heading">Selected work</h2>
+              <Link href="/case-studies" className="studio-text-link">
+                All work <ArrowRight aria-hidden="true" size={17} />
+              </Link>
             </div>
-            <Link
-              href="/case-studies"
-              className="text-sm font-semibold text-[#146375] hover:text-[#3C8D70] inline-flex items-center gap-1 group"
-            >
-              <span>Explore all case studies</span>
-              <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {caseStudies.map((study, idx) => (
-              <RevealOnScroll
-                key={study.slug}
-                delay={idx * 0.1}
-                className="group rounded-3xl bg-[#EEF3EE]/50 border border-[#146375]/15 hover:border-[#146375]/40 hover:bg-[#FBFAF2] transition-all duration-300 p-7 flex flex-col justify-between shadow-xs hover:shadow-xl"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-mono uppercase tracking-wider text-[#146375] font-semibold">
-                      {study.industry}
-                    </span>
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-[#146375]/10 text-[#146375]">
-                      Sample Project
-                    </span>
-                  </div>
-
-                  <h3 className="text-xl sm:text-2xl font-bold text-[#0B2A33] tracking-tight mb-3 group-hover:text-[#146375] transition-colors">
-                    {study.title}
-                  </h3>
-
-                  <p className="text-sm text-[#0B2A33]/80 leading-relaxed mb-6 font-normal">
-                    {study.summary}
-                  </p>
-
-                  <div className="space-y-2 mb-6">
-                    {study.highlights.map((h, i) => (
-                      <div key={i} className="flex items-center gap-2 text-xs text-[#0B2A33]/90">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#3C8D70]" />
-                        <span>{h}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t border-[#146375]/10">
-                  <Link
-                    href={`/case-studies/${study.slug}`}
-                    className="text-xs font-semibold uppercase tracking-wider text-[#146375] group-hover:text-[#3C8D70] inline-flex items-center gap-1"
-                  >
-                    <span>Read Architecture Breakdown</span>
-                    <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                  </Link>
-                </div>
-              </RevealOnScroll>
-            ))}
-          </div>
-        </Container>
-      </Section>
+            <div className="work-section__features">
+              <FeaturedProject project={featured} />
+              <ul className="portfolio-grid">
+                {selectedProjects.map((project) => <PortfolioCard key={project.slug} project={project} />)}
+              </ul>
+            </div>
+          </Container>
+        </section>
+      )}
 
       {/* 9. FINAL CTA (Dark Band) */}
       <CTABand />
