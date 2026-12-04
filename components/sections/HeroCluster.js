@@ -3,7 +3,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import BrowserMockup from '@/components/mockups/BrowserMockup';
 import PhoneMockup from '@/components/mockups/PhoneMockup';
-import DashboardMockup from '@/components/mockups/DashboardMockup';
 
 export default function HeroCluster() {
   const shouldReduceMotion = useReducedMotion();
