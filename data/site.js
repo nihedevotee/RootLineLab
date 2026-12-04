@@ -65,6 +65,7 @@ export const siteConfig = {
       { name: 'Industries', href: '/industries' },
       { name: 'Work', href: '/case-studies' },
       { name: 'Careers', href: '/careers' },
+      { name: 'Internships', href: '/careers#internships' },
     ],
     resources: [
       { name: 'Engineering Blog', href: '/blog' },
