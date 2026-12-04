@@ -15,6 +15,7 @@ const isSheetLayout = () => window.matchMedia('(max-width: 767px)').matches;
 
 function ProfileDialog({ member, members, onClose, onSelect }) {
   const dialogRef = useRef(null);
+  const closeRef = useRef(null);
   const bodyRef = useRef(null);
   const returnFocus = useRef(null);
   // Keep the last member rendered while the sheet animates closed.
@@ -38,11 +39,15 @@ function ProfileDialog({ member, members, onClose, onSelect }) {
         document.documentElement.classList.add('rl-scroll-lock');
         dialog.showModal();
       }
+      // The profile content is keyed by member. Paging replaces the previously focused button.
+      dialog.scrollTop = 0;
+      closeRef.current?.focus({ preventScroll: true });
       return;
     }
     if (!dialog.open) return;
 
     let finished = false;
+    let timer;
     const finish = () => {
       if (finished) return;
       finished = true;
@@ -66,7 +71,7 @@ function ProfileDialog({ member, members, onClose, onSelect }) {
     }
     dialog.dataset.closing = 'true';
     dialog.addEventListener('transitionend', onEnd);
-    const timer = setTimeout(finish, 900);
+    timer = setTimeout(finish, 900);
     return () => {
       dialog.removeEventListener('transitionend', onEnd);
       clearTimeout(timer);
@@ -169,7 +174,7 @@ function ProfileDialog({ member, members, onClose, onSelect }) {
               <span className="team-meta">
                 Sheet {shown.index} / {String(members.length).padStart(2, '0')} · {shown.code}
               </span>
-              <button type="button" onClick={onClose} className="profile-close" autoFocus>
+              <button ref={closeRef} type="button" onClick={onClose} className="profile-close" autoFocus>
                 <span>Close</span>
                 <span aria-hidden="true" className="profile-close__x" />
               </button>
