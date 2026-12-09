@@ -1,15 +1,27 @@
+export const servicesHref = '/services';
+
+export const softwareEngineering = {
+  id: 'software-design-engineering',
+  name: 'Software Design & Engineering',
+  href: `${servicesHref}/software-design-engineering`,
+  description: 'Websites, web applications, mobile apps, custom software, SaaS engineering, UI/UX design, ERP, and other software solutions.',
+};
+
 export const digitalMarketing = {
   id: 'digital-marketing',
   name: 'Digital Marketing',
-  href: '/services/digital-marketing',
+  href: `${servicesHref}/digital-marketing`,
+  description: 'Social media, content, branding, SEO, paid campaigns, conversion optimization, and customer retention.',
 };
+
+export const serviceDepartments = [softwareEngineering, digitalMarketing];
 
 export const siteConfig = {
   name: 'Rootline Lab',
   legalName: 'Rootline Lab Software Ltd.',
   tagline: 'Building smart software for modern businesses.',
   heroStatement: 'Your business is unique. Your software should be, too.',
-  introCopy: 'At Rootline Lab, we turn ideas into powerful websites, applications, and custom software designed to help businesses grow.',
+  introCopy: 'At Rootline Lab, we build websites, applications, and custom software, and help businesses reach more customers through digital marketing.',
   email: 'rootlinelab.info@gmail.com',
   location: 'Dhaka, Bangladesh',
   phone: '+880 1700-000000', // Owner can update
@@ -30,7 +42,7 @@ export const siteConfig = {
   ],
   navLinks: [
     { name: 'Home', href: '/', index: '01' },
-    { name: 'Services', href: '/services', index: '02' },
+    { name: 'Services', href: servicesHref, index: '02' },
     { name: 'Solutions', href: '/solutions', index: '03' },
     { name: 'Products', href: '/products', index: '04' },
     { name: 'Industries', href: '/industries', index: '05' },
@@ -54,16 +66,6 @@ export const siteConfig = {
     'Performance Auditing',
   ],
   footerLinks: {
-    services: [
-      { name: 'Website Development', href: '/services#website-development' },
-      { name: 'Web Applications', href: '/services#web-application-development' },
-      { name: 'Mobile Apps', href: '/services#mobile-app-development' },
-      { name: 'Custom Software', href: '/services#custom-software-development' },
-      { name: 'SaaS Engineering', href: '/services#saas-development' },
-      { name: 'UI/UX Design', href: '/services#ui-ux-design' },
-      { name: 'ERP Solutions', href: '/services#erp-business-management-solutions' },
-      digitalMarketing,
-    ],
     company: [
       { name: 'About Us', href: '/about' },
       { name: 'Leadership Team', href: '/team' },
@@ -83,5 +85,5 @@ export const siteConfig = {
   },
 };
 
-export const primaryNavLinks = ['/services', '/case-studies', '/about', '/team', '/careers']
+export const primaryNavLinks = [servicesHref, '/case-studies', '/about', '/team', '/careers']
   .map((href) => siteConfig.navLinks.find((link) => link.href === href));

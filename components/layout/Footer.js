@@ -6,7 +6,7 @@ import { Check, Copy } from 'lucide-react';
 import Container from '@/components/ui/Container';
 import Logo from '@/components/ui/Logo';
 import SocialLinks from '@/components/ui/SocialLinks';
-import { siteConfig } from '@/data/site';
+import { serviceDepartments, servicesHref, siteConfig } from '@/data/site';
 
 export default function Footer() {
   const [copyStatus, setCopyStatus] = useState('');
@@ -26,7 +26,7 @@ export default function Footer() {
         <div className="studio-footer__grid">
           <div className="studio-footer__brand">
             <Logo height={42} imageClassName="h-10 w-auto" />
-            <p>Software design and engineering from {siteConfig.location}.</p>
+            <p>Software engineering and digital marketing from {siteConfig.location}.</p>
             <div className="studio-footer__email">
               <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
               <button type="button" aria-label="Copy email address" onClick={copyEmail}>
@@ -40,10 +40,11 @@ export default function Footer() {
           </div>
           <nav aria-label="Footer services" className="studio-footer__nav">
             <h2>Services</h2>
-            <ul>
-              {siteConfig.footerLinks.services.map(({ href, name }) => (
+            <ul className="studio-footer__departments">
+              {serviceDepartments.map(({ href, name }) => (
                 <li key={href}><Link href={href}>{name}</Link></li>
               ))}
+              <li><Link href={servicesHref}>All services</Link></li>
             </ul>
           </nav>
           <nav aria-label="Footer studio links" className="studio-footer__nav">

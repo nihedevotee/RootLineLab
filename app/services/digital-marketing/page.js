@@ -1,10 +1,13 @@
 import Image from 'next/image';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowDown, ArrowUpRight, ChartNoAxesCombined, Clapperboard, SearchCheck, Target } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import Container from '@/components/ui/Container';
 import PageIntro from '@/components/ui/PageIntro';
 import CTABand from '@/components/sections/CTABand';
-import { digitalMarketing, siteConfig } from '@/data/site';
+import ServiceDepartmentLinks from '@/components/sections/ServiceDepartmentLinks';
+import { marketingServices } from '@/data/digitalMarketing';
+import { digitalMarketing, servicesHref, siteConfig, softwareEngineering } from '@/data/site';
 
 const title = 'Digital Marketing Services';
 const description = 'Rootline Lab offers digital marketing in Dhaka, including SEO, paid advertising, social media, branding, and website conversion optimization.';
@@ -26,67 +29,28 @@ export const metadata = {
   twitter: { card: 'summary', title: `${title} | ${siteConfig.name}`, description },
 };
 
-const marketingServices = [
-  {
-    name: 'Strategy & Branding',
-    artwork: 'strategy-branding.png',
-    description: 'Decide who you need to reach, how to stand out, and which channels deserve your budget.',
-    deliverables: [
-      'Market, competitor, and audience research',
-      'Brand positioning, voice, logo, and visual guidelines',
-      'Lead generation and customer acquisition plan',
-    ],
-  },
-  {
-    name: 'Social Media & Content',
-    artwork: 'social-content.png',
-    description: 'Keep your channels active with a consistent publishing schedule and a recognizable voice.',
-    deliverables: [
-      'Account management for Facebook, Instagram, LinkedIn, and TikTok',
-      'Content calendars, publishing, and community management',
-      'Graphics, carousels, reels, video editing, and shoot coordination',
-    ],
-  },
-  {
-    name: 'SEO & Website Conversion',
-    artwork: 'seo-conversion.png',
-    description: 'Help customers find your site and make it easier for them to inquire, book, or buy.',
-    deliverables: [
-      'SEO audits, keyword research, and technical, on-page, off-page, and local SEO',
-      'Landing pages, lead capture, and improvements to forms or checkout',
-      'Google Analytics and Search Console setup to track traffic and conversions',
-    ],
-  },
-  {
-    name: 'Paid Advertising',
-    artwork: 'paid-advertising.png',
-    description: 'Plan campaigns around a clear goal, from reaching new audiences to generating leads and sales.',
-    deliverables: [
-      'Google Search, Display, Shopping, and YouTube campaigns',
-      'Facebook, Instagram, LinkedIn, and TikTok ads',
-      'Campaign creative, bidding, retargeting, and performance monitoring',
-    ],
-  },
-  {
-    name: 'Email & WhatsApp Marketing',
-    artwork: 'email-whatsapp.png',
-    description: 'Follow up with interested customers and give existing customers a reason to return.',
-    deliverables: [
-      'Newsletter and promotional email design and management',
-      'Automated email sequences and customer follow-ups',
-      'WhatsApp Business setup and retention campaigns',
-    ],
-  },
-  {
-    name: 'Influencer & Affiliate Marketing',
-    artwork: 'influencer-affiliate.png',
-    description: 'Reach new audiences through creators and partners whose followers are a good fit for your business.',
-    deliverables: [
-      'Creator research, outreach, and campaign coordination',
-      'Affiliate strategy and partner recruitment',
-      'Campaign tracking and performance reporting',
-    ],
-  },
+const serviceArtwork = {
+  'social-media-management': 'social-content.png',
+  'social-media-marketing-advertising': 'paid-advertising.png',
+  'branding-brand-identity': 'strategy-branding.png',
+  'search-engine-optimization': 'seo-conversion.png',
+  'email-whatsapp-marketing': 'email-whatsapp.png',
+  'influencer-affiliate-marketing': 'influencer-affiliate.png',
+};
+
+const serviceIcons = {
+  'content-creation-design': Clapperboard,
+  'website-conversion-marketing': ChartNoAxesCombined,
+  'search-engine-marketing': SearchCheck,
+  'marketing-strategy-business-growth': Target,
+};
+
+const reasons = [
+  { name: 'Strategic Approach', detail: 'Every campaign starts with a clear objective and a defined strategy.' },
+  { name: 'Creative Excellence', detail: 'We combine creativity with purposeful communication to strengthen your brand.' },
+  { name: 'Data-Driven Decisions', detail: 'We use campaign insights and performance analytics to guide improvements.' },
+  { name: 'Business-Focused Solutions', detail: 'Our services are designed around your business goals and target audience.' },
+  { name: 'Integrated Digital Expertise', detail: 'We bring marketing, design, and software development together under one roof.' },
 ];
 
 const measurement = [
@@ -99,9 +63,9 @@ export default function DigitalMarketingPage() {
   return (
     <>
       <PageIntro
-        label="Services"
+        label={<Link href={servicesHref} className="hover:underline">Services</Link>}
         title={digitalMarketing.name}
-        description="Get found, reach the right customers, and turn more visits into inquiries or sales. We bring campaign strategy, creative, and website engineering together."
+        description="Grow your brand. Reach your audience. Drive results."
         compact
         visual={
           <Image
@@ -123,25 +87,62 @@ export default function DigitalMarketingPage() {
         </a>
       </PageIntro>
 
-      <section id="marketing-services" className="marketing-services" aria-labelledby="marketing-services-heading">
+      <section id="marketing-services" tabIndex={-1} className="marketing-services" aria-labelledby="marketing-services-heading">
         <Container size="wide">
           <div className="studio-section-heading">
             <h2 id="marketing-services-heading">Marketing services</h2>
           </div>
-          <div className="marketing-services__grid">
-            {marketingServices.map(({ name, artwork, description, deliverables }) => (
-              <article key={name} className="marketing-service">
-                <div className="marketing-service__heading">
-                  <Image src={`${artworkPath}/${artwork}`} alt="" width={72} height={72} unoptimized />
-                  <h3>{name}</h3>
-                </div>
-                <p>{description}</p>
-                <ul>
-                  {deliverables.map((item) => <li key={item}>{item}</li>)}
-                </ul>
-              </article>
-            ))}
+          <div className="marketing-services__intro">
+            <p>At Rootline Lab, we help businesses build a powerful digital presence through strategic marketing, creative content, and data-driven solutions. From building brand awareness to generating leads and increasing sales, our digital marketing services are designed to help your business grow in an increasingly competitive digital world.</p>
+            <p>Our goal is to turn your digital presence into measurable business growth.</p>
           </div>
+          <nav aria-label="Jump to a marketing service" className="marketing-services__index">
+            <ul role="list">
+              {marketingServices.map(({ id, name }) => (
+                <li key={id}>
+                  <a href={`#${id}`} className="studio-text-link">{name} <ArrowDown size={14} aria-hidden="true" /></a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="marketing-services__grid">
+            {marketingServices.map(({ id, name, description, deliverables }) => {
+              const artwork = serviceArtwork[id];
+              const Icon = serviceIcons[id];
+              return (
+                <article key={id} id={id} tabIndex={-1} aria-labelledby={`${id}-title`} className="marketing-service">
+                  <div className="marketing-service__heading">
+                    {artwork ? (
+                      <Image className="marketing-service__spot" src={`${artworkPath}/${artwork}`} alt="" width={72} height={72} unoptimized />
+                    ) : (
+                      <span className="marketing-service__spot marketing-service__spot--icon" aria-hidden="true">
+                        <Icon size={30} strokeWidth={1.6} />
+                      </span>
+                    )}
+                    <h3 id={`${id}-title`}>{name}</h3>
+                  </div>
+                  <p>{description}</p>
+                  <ul>
+                    {deliverables.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                </article>
+              );
+            })}
+          </div>
+        </Container>
+      </section>
+
+      <section className="marketing-measurement marketing-reasons" aria-labelledby="marketing-reasons-heading">
+        <Container size="wide" className="marketing-measurement__layout">
+          <h2 id="marketing-reasons-heading">Why choose Rootline Lab?</h2>
+          <dl>
+            {reasons.map(({ name, detail }) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{detail}</dd>
+              </div>
+            ))}
+          </dl>
         </Container>
       </section>
 
@@ -162,9 +163,17 @@ export default function DigitalMarketingPage() {
         </Container>
       </section>
 
+      <ServiceDepartmentLinks department={softwareEngineering} />
       <CTABand
-        title="What would you like to improve?"
-        subtitle="Tell us about your business, the customers you want to reach, and what you’ve already tried."
+        title="Let’s grow your business."
+        subtitle={(
+          <>
+            Your next stage of growth starts with the right digital strategy.
+            <span className="mt-2 block">Whether you’re launching a startup, expanding an established business, or building an e-commerce brand, Rootline Lab is ready to help you move forward.</span>
+            <span className="mt-2 block">Let’s build your digital presence together.</span>
+            <span className="mt-5 block text-sm">{siteConfig.tagline}</span>
+          </>
+        )}
         primaryHref={contactHref}
         primaryLabel={contactLabel}
       />

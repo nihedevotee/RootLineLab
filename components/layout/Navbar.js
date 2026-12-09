@@ -1,13 +1,14 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowUpRight, Menu } from 'lucide-react';
 import Container from '@/components/ui/Container';
 import Logo from '@/components/ui/Logo';
+import DesktopServicesMenu from '@/components/layout/DesktopServicesMenu';
 import MenuOverlay from '@/components/layout/MenuOverlay';
-import { primaryNavLinks } from '@/data/site';
+import { primaryNavLinks, servicesHref } from '@/data/site';
 
 const KEEP_VISIBLE_NEAR_TOP = 96;
 const HIDE_AFTER_SCROLL = 28;
@@ -15,9 +16,12 @@ const REVEAL_AFTER_SCROLL = 14;
 
 export default function Navbar() {
   const [menuPath, setMenuPath] = useState(null);
+  const [servicesMenuPath, setServicesMenuPath] = useState(null);
   const headerRef = useRef(null);
   const pathname = usePathname();
   const isMenuOpen = menuPath === pathname;
+  const isServicesOpen = servicesMenuPath === pathname;
+  const closeServices = useCallback(() => setServicesMenuPath(null), []);
   const isHome = pathname === '/';
   const usesReadingHeader =
     pathname === '/services' || pathname.startsWith('/blog/') || pathname.startsWith('/case-studies/');
@@ -65,7 +69,7 @@ export default function Navbar() {
     };
 
     showHeader();
-    if (isMenuOpen) return;
+    if (isMenuOpen || isServicesOpen) return;
 
     // Reset for browser history, section jumps, viewport changes and keyboard entry.
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -84,18 +88,29 @@ export default function Navbar() {
       short.removeEventListener('change', showHeader);
       showHeader();
     };
-  }, [pathname, isMenuOpen, usesReadingHeader]);
+  }, [pathname, isMenuOpen, isServicesOpen, usesReadingHeader]);
 
   return (
     <>
-      <header ref={headerRef} className={isHome ? 'site-header site-header--home dark-section' : 'site-header'}>
+      <header ref={headerRef} data-services-open={isServicesOpen || undefined} className={isHome ? 'site-header site-header--home dark-section' : 'site-header'}>
         <Container size="wide" className="site-header__inner">
           <Logo light={isHome} height={35} className="site-header__logo" imageClassName="h-8 w-auto sm:h-9" />
           <nav className="site-header__nav" aria-label="Primary navigation">
             {primaryNavLinks.map(({ name, href }) => {
               const active = pathname === href || pathname.startsWith(`${href}/`);
+              if (href === servicesHref) {
+                return (
+                  <DesktopServicesMenu
+                    key={href}
+                    active={active}
+                    open={isServicesOpen}
+                    onToggle={() => setServicesMenuPath(isServicesOpen ? null : pathname)}
+                    onClose={closeServices}
+                  />
+                );
+              }
               return (
-                <Link key={href} href={href} aria-current={active ? 'page' : undefined}>{name}</Link>
+                <Link key={href} href={href} className="site-header__nav-link" aria-current={active ? 'page' : undefined}>{name}</Link>
               );
             })}
           </nav>
@@ -112,7 +127,10 @@ export default function Navbar() {
               aria-haspopup="dialog"
               aria-controls="site-menu"
               aria-expanded={isMenuOpen}
-              onClick={() => setMenuPath(pathname)}
+              onClick={() => {
+                closeServices();
+                setMenuPath(pathname);
+              }}
             >
               <Menu aria-hidden="true" size={20} />
             </button>

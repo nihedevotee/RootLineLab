@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { services } from '@/data/services';
+import { softwareEngineering } from '@/data/site';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import {
   Globe,
@@ -94,7 +95,7 @@ export default function ServicesBento() {
             {/* Bottom link: "Learn more ›" */}
             <div className="pt-4 border-t border-current/10 flex items-center justify-between">
               <Link
-                href={`/services#${service.id}`}
+                href={`${softwareEngineering.href}#${service.id}`}
                 className={`inline-flex items-center gap-1.5 text-sm font-semibold group/link focus:outline-none focus-visible:ring-2 rounded-md ${
                   isFeatured
                     ? 'text-[#D4EA50] hover:text-white'

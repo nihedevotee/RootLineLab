@@ -4,6 +4,7 @@ import PageIntro from '@/components/ui/PageIntro';
 import ContactForm from '@/components/sections/ContactForm';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import SocialLinks from '@/components/ui/SocialLinks';
+import { marketingServices } from '@/data/digitalMarketing';
 import { digitalMarketing, siteConfig } from '@/data/site';
 import { Mail, MapPin, Clock, CheckCircle2 } from 'lucide-react';
 
@@ -14,10 +15,12 @@ export const metadata = {
     'Contact Rootline Lab in Dhaka, Bangladesh to discuss custom software, web design and development, or digital marketing.',
 };
 
+const marketingOptions = marketingServices.map(({ id, name }) => ({ id, name }));
+
 async function ProjectInquiry({ searchParams }) {
   const { service } = await searchParams;
   const initialService = service === digitalMarketing.id ? digitalMarketing.name : '';
-  return <ContactForm key={initialService} initialService={initialService} />;
+  return <ContactForm key={initialService} initialService={initialService} marketingOptions={marketingOptions} />;
 }
 
 export default function ContactPage({ searchParams }) {

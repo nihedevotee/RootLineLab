@@ -6,12 +6,13 @@ import Button from '@/components/ui/Button';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import Marquee from '@/components/ui/Marquee';
 import HeroCluster from '@/components/sections/HeroCluster';
+import ServiceDepartments from '@/components/sections/ServiceDepartments';
 import ServicesBento from '@/components/sections/ServicesBento';
 import ProcessSteps from '@/components/sections/ProcessSteps';
 import CTABand from '@/components/sections/CTABand';
 import FeaturedProject from '@/components/sections/FeaturedProject';
 import PortfolioCard from '@/components/sections/PortfolioCard';
-import { digitalMarketing, siteConfig } from '@/data/site';
+import { siteConfig, softwareEngineering } from '@/data/site';
 import { portfolioProjects } from '@/data/portfolioProjects';
 import { industries } from '@/data/industries';
 import { ArrowRight, ChevronRight, Sparkles, Box, Cpu } from 'lucide-react';
@@ -19,8 +20,7 @@ import { ArrowRight, ChevronRight, Sparkles, Box, Cpu } from 'lucide-react';
 export const metadata = {
   title: { absolute: 'Rootline Lab — Smart Software for Modern Businesses' },
   alternates: { canonical: '/' },
-  description:
-    'At Rootline Lab, we turn ideas into powerful websites, applications, and custom software designed to help businesses grow. Based in Dhaka, Bangladesh.',
+  description: `${siteConfig.introCopy} Based in Dhaka, Bangladesh.`,
 };
 
 export default function HomePage() {
@@ -60,7 +60,7 @@ export default function HomePage() {
             {/* Pill Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0E3D47]/80 border border-[#3C8D70]/60 text-[#D4EA50] text-xs font-mono tracking-widest uppercase mb-8 shadow-sm">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Dhaka, Bangladesh — Software Engineering Studio</span>
+              <span>Dhaka, Bangladesh · Software &amp; Marketing Studio</span>
             </div>
 
             {/* Apple-style massive headline */}
@@ -74,7 +74,7 @@ export default function HomePage() {
 
             {/* Intro Copy */}
             <p className="mt-8 text-lg sm:text-xl md:text-2xl text-[#F5EFB3]/90 max-w-3xl mx-auto font-light leading-relaxed">
-              At Rootline Lab, we turn ideas into powerful websites, applications, and custom software designed to help businesses grow.
+              {siteConfig.introCopy}
             </p>
 
             {/* Two CTAs */}
@@ -107,22 +107,12 @@ export default function HomePage() {
         <Marquee items={siteConfig.capabilities} speed={35} />
       </section>
 
-      {/* 3. SERVICES BENTO GRID */}
+      {/* 3. SERVICE DEPARTMENTS */}
       <Section id="services-overview" theme="light" py="lg">
         <Container>
-          <SectionHeading
-            kicker="What We Build"
-            title="Comprehensive digital engineering across 11 disciplines."
-            subhead={
-              <>
-                From high-speed web apps and enterprise ERP systems to mobile applications and custom UI/UX design systems.
-                <br />
-                <Link href={digitalMarketing.href} className="studio-text-link mt-2">
-                  Explore digital marketing <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-              </>
-            }
-          />
+          <div className="studio-section-heading"><h2>Our services</h2></div>
+          <div className="service-department-entries service-department-entries--home"><ServiceDepartments /></div>
+          <SectionHeading title={softwareEngineering.name} align="left" />
           <ServicesBento />
         </Container>
       </Section>
