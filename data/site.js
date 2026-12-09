@@ -1,8 +1,20 @@
+export const servicesHref = '/services';
+
+export const softwareEngineering = {
+  id: 'software-design-engineering',
+  name: 'Software Design & Engineering',
+  href: `${servicesHref}/software-design-engineering`,
+  description: 'Websites, web applications, mobile apps, custom software, SaaS engineering, UI/UX design, ERP, and other software solutions.',
+};
+
 export const digitalMarketing = {
   id: 'digital-marketing',
   name: 'Digital Marketing',
-  href: '/services/digital-marketing',
+  href: `${servicesHref}/digital-marketing`,
+  description: 'Social media, content, branding, SEO, paid campaigns, conversion optimization, and customer retention.',
 };
+
+export const serviceDepartments = [softwareEngineering, digitalMarketing];
 
 export const siteConfig = {
   name: 'Rootline Lab',
@@ -30,7 +42,7 @@ export const siteConfig = {
   ],
   navLinks: [
     { name: 'Home', href: '/', index: '01' },
-    { name: 'Services', href: '/services', index: '02' },
+    { name: 'Services', href: servicesHref, index: '02' },
     { name: 'Solutions', href: '/solutions', index: '03' },
     { name: 'Products', href: '/products', index: '04' },
     { name: 'Industries', href: '/industries', index: '05' },
@@ -83,5 +95,5 @@ export const siteConfig = {
   },
 };
 
-export const primaryNavLinks = ['/services', '/case-studies', '/about', '/team', '/careers']
+export const primaryNavLinks = [servicesHref, '/case-studies', '/about', '/team', '/careers']
   .map((href) => siteConfig.navLinks.find((link) => link.href === href));

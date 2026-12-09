@@ -5,8 +5,9 @@ import Button from '@/components/ui/Button';
 import Container from '@/components/ui/Container';
 import PageIntro from '@/components/ui/PageIntro';
 import CTABand from '@/components/sections/CTABand';
+import ServiceDepartmentLinks from '@/components/sections/ServiceDepartmentLinks';
 import { marketingServices } from '@/data/digitalMarketing';
-import { digitalMarketing, siteConfig } from '@/data/site';
+import { digitalMarketing, servicesHref, siteConfig, softwareEngineering } from '@/data/site';
 
 const title = 'Digital Marketing Services';
 const description = 'Rootline Lab offers digital marketing in Dhaka, including SEO, paid advertising, social media, branding, and website conversion optimization.';
@@ -62,7 +63,7 @@ export default function DigitalMarketingPage() {
   return (
     <>
       <PageIntro
-        label={<Link href="/services" className="hover:underline">Services</Link>}
+        label={<Link href={servicesHref} className="hover:underline">Services</Link>}
         title={digitalMarketing.name}
         description="Grow your brand. Reach your audience. Drive results."
         compact
@@ -162,6 +163,7 @@ export default function DigitalMarketingPage() {
         </Container>
       </section>
 
+      <ServiceDepartmentLinks department={softwareEngineering} />
       <CTABand
         title="Let’s grow your business."
         subtitle={(
