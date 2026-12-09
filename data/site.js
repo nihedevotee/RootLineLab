@@ -16,6 +16,8 @@ export const digitalMarketing = {
 
 export const serviceDepartments = [softwareEngineering, digitalMarketing];
 
+const whatsAppNumber = '+880 1915-622447';
+
 export const siteConfig = {
   name: 'Rootline Lab',
   legalName: 'Rootline Lab Software Ltd.',
@@ -25,6 +27,12 @@ export const siteConfig = {
   email: 'rootlinelab.info@gmail.com',
   location: 'Dhaka, Bangladesh',
   phone: '+880 1700-000000', // Owner can update
+  whatsApp: {
+    name: 'WhatsApp',
+    number: whatsAppNumber,
+    href: `https://wa.me/${whatsAppNumber.replace(/\D/g, '')}`,
+    icon: '/social/whatsapp.svg',
+  },
   hours: 'Sun – Thu: 10:00 AM – 7:00 PM (GMT+6)',
   founded: '2024',
   url: 'https://rootlinelab.com',

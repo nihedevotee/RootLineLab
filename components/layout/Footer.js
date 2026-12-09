@@ -34,8 +34,8 @@ export default function Footer() {
               </button>
             </div>
             <p role="status" className="studio-footer__status">{copyStatus}</p>
-            <nav aria-label="Social media">
-              <SocialLinks />
+            <nav aria-label="Social media and WhatsApp">
+              <SocialLinks includeWhatsApp />
             </nav>
           </div>
           <nav aria-label="Footer services" className="studio-footer__nav">
