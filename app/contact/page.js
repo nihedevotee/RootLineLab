@@ -6,7 +6,7 @@ import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import SocialLinks from '@/components/ui/SocialLinks';
 import { marketingServices } from '@/data/digitalMarketing';
 import { digitalMarketing, siteConfig } from '@/data/site';
-import { Mail, MapPin, Clock, CheckCircle2 } from 'lucide-react';
+import { Mail, MapPin, Clock, CheckCircle2, MessageCircle } from 'lucide-react';
 
 export const metadata = {
   title: 'Start a project',
@@ -76,6 +76,20 @@ export default function ContactPage({ searchParams }) {
                       className="text-sm font-semibold text-[#D4EA50] hover:underline"
                     >
                       {siteConfig.email}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5">
+                  <MessageCircle aria-hidden="true" className="w-5 h-5 text-[#99CB5B] shrink-0 mt-0.5" />
+                  <div>
+                    <p className="text-xs text-[#F5EFB3]/75 font-mono">WhatsApp</p>
+                    <a
+                      href={siteConfig.whatsApp.href}
+                      aria-label={`Chat with Rootline Lab on WhatsApp at ${siteConfig.whatsApp.number}`}
+                      className="text-sm font-semibold text-[#D4EA50] hover:underline"
+                    >
+                      {siteConfig.whatsApp.number}
                     </a>
                   </div>
                 </div>
