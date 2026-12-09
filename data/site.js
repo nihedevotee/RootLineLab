@@ -66,16 +66,6 @@ export const siteConfig = {
     'Performance Auditing',
   ],
   footerLinks: {
-    services: [
-      { name: 'Website Development', href: '/services#website-development' },
-      { name: 'Web Applications', href: '/services#web-application-development' },
-      { name: 'Mobile Apps', href: '/services#mobile-app-development' },
-      { name: 'Custom Software', href: '/services#custom-software-development' },
-      { name: 'SaaS Engineering', href: '/services#saas-development' },
-      { name: 'UI/UX Design', href: '/services#ui-ux-design' },
-      { name: 'ERP Solutions', href: '/services#erp-business-management-solutions' },
-      digitalMarketing,
-    ],
     company: [
       { name: 'About Us', href: '/about' },
       { name: 'Leadership Team', href: '/team' },
