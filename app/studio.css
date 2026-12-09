@@ -184,6 +184,34 @@ html { scroll-padding-top: calc(var(--site-header-height) + 1rem); }
 .page-intro--compact { padding-block: clamp(2rem, 4vw, 3.5rem); }
 .page-intro--compact h1 { max-width: 26ch; }
 .page-intro__actions { display: flex; flex-wrap: wrap; gap: 0.625rem 1.25rem; margin-top: 1.25rem; }
+.service-department-entries { padding-block: clamp(1.5rem, 4vw, 3.5rem); }
+.service-department-entries--home { padding-block-end: clamp(3rem, 6vw, 5.5rem); }
+.service-departments { display: grid; gap: clamp(0.75rem, 2.4vw, 1.5rem); }
+.service-department {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(0.625rem, 1.7vw, 1.25rem);
+  align-items: start;
+  min-height: 100%;
+  padding: clamp(0.875rem, 2.6vw, 2rem);
+  border: 1px solid var(--studio-rule);
+  border-radius: 1rem;
+  background: var(--studio-paper);
+  color: var(--studio-ink);
+}
+.service-department:is(:hover, :focus-visible) { border-color: #367257; background: var(--studio-wash); }
+.service-department__icon { display: grid; width: 2.625rem; aspect-ratio: 1; place-items: center; border-radius: 0.625rem; background: var(--studio-wash); color: #2b654d; }
+.service-department__name { display: block; font-size: clamp(1.125rem, 2.4vw, 1.8rem); font-weight: 650; letter-spacing: -0.035em; line-height: 1.15; }
+.service-department__summary { display: block; margin-top: 0.625rem; color: var(--studio-muted); font-size: 0.9375rem; line-height: 1.5; }
+.service-department__arrow { margin-top: 0.2rem; color: #2b654d; }
+@media (min-width: 720px) {
+  .service-departments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .service-department { transition: background-color 160ms ease-out, border-color 160ms ease-out; }
+  .service-department__arrow { transition: transform 160ms ease-out; }
+  .service-department:is(:hover, :focus-visible) .service-department__arrow { transform: translate(2px, -2px); }
+}
 .page-intro__layout { display: grid; align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem); }
 .marketing-hero-illustration { display: block; width: 100%; max-width: 42rem; height: auto; justify-self: center; }
 @media (min-width: 900px) {

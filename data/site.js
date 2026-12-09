@@ -21,7 +21,7 @@ export const siteConfig = {
   legalName: 'Rootline Lab Software Ltd.',
   tagline: 'Building smart software for modern businesses.',
   heroStatement: 'Your business is unique. Your software should be, too.',
-  introCopy: 'At Rootline Lab, we turn ideas into powerful websites, applications, and custom software designed to help businesses grow.',
+  introCopy: 'At Rootline Lab, we build websites, applications, and custom software, and help businesses reach more customers through digital marketing.',
   email: 'rootlinelab.info@gmail.com',
   location: 'Dhaka, Bangladesh',
   phone: '+880 1700-000000', // Owner can update
