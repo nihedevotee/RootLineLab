@@ -3,11 +3,11 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { services } from '@/data/services';
-import { digitalMarketing } from '@/data/site';
+import { digitalMarketing, softwareEngineering } from '@/data/site';
 import Button from '@/components/ui/Button';
 import { CheckCircle2, AlertCircle, Loader2, Send } from 'lucide-react';
 
-export default function ContactForm({ initialService = '' }) {
+export default function ContactForm({ initialService = '', marketingOptions }) {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -214,12 +214,14 @@ export default function ContactForm({ initialService = '' }) {
                   className="w-full px-4 py-3 rounded-2xl bg-white border border-[#146375]/20 text-[#0B2A33] text-sm focus:outline-none focus:border-[#146375] focus:ring-2 focus:ring-[#146375]/20 transition-all duration-200"
                 >
                   <option value="">Not sure yet</option>
-                  {services.map((svc) => (
-                    <option key={svc.id} value={svc.title}>
-                      {svc.title}
-                    </option>
-                  ))}
-                  <option value={digitalMarketing.name}>{digitalMarketing.name}</option>
+                  <optgroup label={softwareEngineering.name}>
+                    {services.map(({ id, title }) => <option key={id} value={title}>{title}</option>)}
+                    <option value="Other software solution">Other software solution</option>
+                  </optgroup>
+                  <optgroup label={digitalMarketing.name}>
+                    <option value={digitalMarketing.name}>General digital marketing inquiry</option>
+                    {marketingOptions.map(({ id, name }) => <option key={id} value={name}>{name}</option>)}
+                  </optgroup>
                 </select>
               </div>
 
